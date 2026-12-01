@@ -18,6 +18,15 @@ document.getElementById('launch').addEventListener('click', function (e) {
   const frame = win.document.createElement('iframe');
   frame.src = url;
   frame.style.cssText = 'border:none;width:100vw;height:100vh;display:block;';
+
+  // No "allow-popups" and no "allow-top-navigation" = the site can't open
+  // new windows/tabs or redirect the popup itself.
+  frame.setAttribute(
+    'sandbox',
+    'allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-modals'
+  );
+  frame.setAttribute('allow', 'fullscreen; autoplay');
+
   win.document.body.appendChild(frame);
 });
 </script>
