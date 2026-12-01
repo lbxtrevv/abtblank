@@ -1,0 +1,23 @@
+<a href="#" id="launch">Open link</a>
+
+<script>
+document.getElementById('launch').addEventListener('click', function (e) {
+  e.preventDefault();
+
+  const url = 'https://d29677v6z75gsj.cloudfront.net/';
+  const win = window.open('about:blank', '_blank', 'popup,width=1000,height=700');
+
+  if (!win) {
+    alert('Popup blocked. Please allow popups for this site.');
+    return;
+  }
+
+  win.document.title = 'Loading...';
+  win.document.body.style.margin = '0';
+
+  const frame = win.document.createElement('iframe');
+  frame.src = url;
+  frame.style.cssText = 'border:none;width:100vw;height:100vh;display:block;';
+  win.document.body.appendChild(frame);
+});
+</script>
